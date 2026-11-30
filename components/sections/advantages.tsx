@@ -1,0 +1,53 @@
+import { advantages } from "@/content/home";
+import { whatsappHref } from "@/lib/links";
+import { ButtonLink } from "../ui/button";
+import { Container } from "../ui/container";
+import { Glyph } from "../ui/glyph";
+import { Stagger, StaggerItem } from "../ui/motion";
+import { SectionHeader } from "../ui/section-header";
+
+export function Advantages() {
+  return (
+    <section aria-labelledby="advantages-title" className="py-20 md:py-32">
+      <Container>
+        <SectionHeader
+          id="advantages-title"
+          index="01"
+          label="Почему я"
+          title="Сайт, за который не придётся краснеть перед клиентами"
+          lead="Вы получаете результат студийного уровня, но общаетесь напрямую с тем, кто делает работу."
+        />
+
+        <Stagger
+          as="ul"
+          className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:mt-20 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {advantages.map((a, i) => (
+            <StaggerItem
+              as="li"
+              key={a.title}
+              className="group relative flex flex-col bg-bg p-6 transition-colors duration-500 hover:bg-surface md:p-8"
+            >
+              <div className="flex items-start justify-between">
+                <span className="grid size-12 place-items-center rounded-full border border-line-strong text-accent transition-[transform,background-color,color,border-color] duration-500 ease-out-expo group-hover:-rotate-6 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-fg">
+                  <Glyph name={a.glyph} />
+                </span>
+                <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <h3 className="mt-8 text-h3 font-bold">{a.title}</h3>
+              <p className="mt-3 text-muted">{a.text}</p>
+            </StaggerItem>
+          ))}
+          <StaggerItem as="li" className="flex flex-col justify-between gap-8 bg-accent p-6 text-accent-fg md:p-8">
+            <p className="font-display text-2xl leading-tight font-semibold">
+              Есть задача? Расскажите — подскажу решение, даже если не будем работать.
+            </p>
+            <ButtonLink href={whatsappHref()} variant="inverse" icon="whatsapp" className="self-start">
+              Обсудить в WhatsApp
+            </ButtonLink>
+          </StaggerItem>
+        </Stagger>
+      </Container>
+    </section>
+  );
+}

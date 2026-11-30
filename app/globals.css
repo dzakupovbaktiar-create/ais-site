@@ -1,26 +1,312 @@
 @import "tailwindcss";
 
+/* Тёмная тема переключается классом .dark на <html> (next-themes). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Дизайн-токены ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --surface-2: #ecebe4;
+  --fg: #121211;
+  --muted: #5c5a54;
+  --line: #e2e0d8;
+  --line-strong: #c9c6bb;
+  --accent: #2f2be0;
+  --accent-hover: #2420c4;
+  --accent-fg: #ffffff;
+  --accent-soft: #e4e3ff;
+  --whatsapp: #128c4b;
+  --code-bg: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0f0f0e;
+  --surface: #181816;
+  --surface-2: #22221f;
+  --fg: #f1f0eb;
+  --muted: #a4a29b;
+  --line: #2b2a27;
+  --line-strong: #3d3c38;
+  --accent: #9c99ff;
+  --accent-hover: #b4b2ff;
+  --accent-fg: #0f0f0e;
+  --accent-soft: #24233d;
+  --whatsapp: #3ecf7f;
+  --code-bg: #141413;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-whatsapp: var(--whatsapp);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-manrope), ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-card: 1.25rem;
+
+  /* Типографическая шкала: заголовки тянутся от 360px до десктопа */
+  --text-display: clamp(2rem, 1.1rem + 4.7vw, 5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+  --text-h2: clamp(1.75rem, 1.25rem + 2.4vw, 3.25rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+}
+
+/* ---------- База ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  /* На узких экранах длинные русские слова в широком Unbounded переносим по слогам. */
+  @media (max-width: 639px) {
+    h1,
+    h2 {
+      hyphens: auto;
+    }
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Номер раздела: «01 — Преимущества» */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Подчёркивание, которое «рисуется» при наведении */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-out-expo);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Акцентный маркер под словом в заголовке */
+  .mark {
+    color: var(--accent);
+  }
+}
+
+/* ---------- Статья ---------- */
+.prose-article {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--fg);
+}
+.prose-article > * + * {
+  margin-top: 1.25em;
+}
+.prose-article h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  margin-top: 2.4em;
+}
+.prose-article h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 2em;
+}
+.prose-article h2 + *,
+.prose-article h3 + * {
+  margin-top: 0.75em;
+}
+.prose-article a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose-article a:hover {
+  text-decoration-thickness: 2px;
+}
+.prose-article strong {
+  font-weight: 700;
+}
+.prose-article ul,
+.prose-article ol {
+  padding-left: 1.25em;
+}
+.prose-article ul {
+  list-style: none;
+}
+.prose-article ul > li {
+  position: relative;
+}
+.prose-article ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: 0.75em;
+  width: 0.5em;
+  height: 1.5px;
+  background: var(--accent);
+}
+.prose-article ol {
+  list-style: decimal;
+}
+.prose-article ol > li::marker {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+.prose-article li + li {
+  margin-top: 0.4em;
+}
+.prose-article blockquote {
+  border-left: 2px solid var(--accent);
+  padding: 0.25em 0 0.25em 1.25em;
+  font-size: 1.125rem;
+  color: var(--fg);
+}
+.prose-article hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 3em 0;
+}
+.prose-article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.prose-article th,
+.prose-article td {
+  text-align: left;
+  padding: 0.65em 0.75em 0.65em 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.prose-article th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 500;
+}
+.prose-article :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+/* rehype-pretty-code: двойная тема, переключается вместе с сайтом */
+.prose-article figure[data-rehype-pretty-code-figure] {
+  margin-top: 1.75em;
+  margin-bottom: 1.75em;
+}
+.prose-article pre {
+  overflow-x: auto;
+  padding: 1.1rem 0;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--code-bg) !important;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.prose-article pre > code {
+  display: grid;
+}
+.prose-article pre [data-line] {
+  padding: 0 1.25rem;
+}
+.prose-article [data-rehype-pretty-code-title] {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0 0 0.5rem 0.25rem;
+}
+.prose-article code[data-theme] span {
+  color: var(--shiki-light);
+}
+.dark .prose-article code[data-theme] span {
+  color: var(--shiki-dark);
+}
+.prose-article [data-highlighted-line] {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
