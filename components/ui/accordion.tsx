@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 
 type Item = { q: string; a: string };
 
-/** Аккордеон FAQ: кнопки с aria-expanded, панели с role="region". */
+/** Аккордеон FAQ: кнопки с aria-expanded, панели с role="region". */
 export function Accordion({ items, className }: { items: Item[]; className?: string }) {
   const [open, setOpen] = useState<number | null>(0);
   const baseId = useId();

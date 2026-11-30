@@ -8,7 +8,7 @@ type Props = {
   post: Pick<PostMeta, "slug" | "title" | "description" | "date" | "tags" | "cover" | "coverAlt" | "readingMinutes">;
   headingLevel?: "h2" | "h3";
   className?: string;
-  /** Карточки на первом экране грузим сразу, без lazy. */
+  /** Карточки на первом экране грузим сразу, без lazy. */
   priority?: boolean;
 };
 
@@ -34,7 +34,7 @@ export function PostCard({ post, headingLevel: Heading = "h3", className, priori
         <span>{pluralMinutes(post.readingMinutes)} чтения</span>
       </div>
       <Heading className="mt-3 text-h3 font-bold transition-colors group-hover:text-accent">
-        {/* Растянутая ссылка: кликабельна вся карточка, но в доступном дереве одна ссылка */}
+        {/* Растянутая ссылка: кликабельна вся карточка, но в доступном дереве одна ссылка */}
         <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 after:content-['']">
           {post.title}
         </Link>

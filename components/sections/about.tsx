@@ -20,7 +20,7 @@ function pluralYears(n: number) {
 
 export function About() {
   return (
-    <section aria-labelledby="about-title" className="border-y border-line bg-surface py-20 md:py-32">
+    <section aria-labelledby="about-title" className="border-y border-line bg-surface py-20 md:py-28">
       <Container className="grid gap-12 md:grid-cols-12 md:gap-10">
         <Reveal className="md:col-span-5">
           <figure className="relative">
@@ -56,17 +56,17 @@ export function About() {
             </h2>
             <div className="mt-8 space-y-5 text-lead text-muted">
               <p>
-                <span className="text-fg">Я делаю сайты целиком — от первого наброска до кнопки «Опубликовать».</span>{" "}
-                Мне важно не просто сдать красивый макет, а чтобы сайт работал: открывался за секунду, был понятен с
-                телефона и приводил заявки.
+                <span className="text-fg">Я делаю сайты целиком — от первого наброска до кнопки «Опубликовать».</span>{" "}
+                Мне важно не просто сдать красивый макет, а чтобы сайт работал: открывался за секунду, был понятен с
+                телефона и приводил заявки.
               </p>
               <p>
-                Я не студия с менеджерами и не фрилансер «на всё сразу». Беру немного проектов одновременно, поэтому
-                каждому уделяю полное внимание и всегда на связи.
+                Я не студия с менеджерами и не фрилансер «на всё сразу». Беру немного проектов одновременно, поэтому
+                каждому уделяю полное внимание и всегда на связи.
               </p>
               <p>
-                Работаю на современном стеке, на котором делают сайты крупные компании: такие сайты быстрые, безопасные
-                и дёшевы в обслуживании.
+                Работаю на современном стеке, на котором делают сайты крупные компании: такие сайты быстрые, безопасные
+                и дёшевы в обслуживании.
               </p>
             </div>
           </Reveal>
@@ -87,23 +87,23 @@ export function About() {
   );
 }
 
-/** Аккуратная заглушка под фото: метки обреза и подпись, как в макете. */
+/** Заглушка под фото: монограмма и кольца в стиле сайта, пока нет настоящего снимка. */
 function PhotoPlaceholder() {
   return (
-    <div className="absolute inset-0 grid place-items-center" role="img" aria-label="Место для фотографии">
-      <svg aria-hidden="true" className="absolute inset-0 size-full text-line-strong" preserveAspectRatio="none">
-        <line x1="0" y1="0" x2="100%" y2="100%" stroke="currentColor" strokeWidth="1" />
-        <line x1="100%" y1="0" x2="0" y2="100%" stroke="currentColor" strokeWidth="1" />
+    <div className="absolute inset-0 overflow-hidden bg-fg" role="img" aria-label="Место для фотографии">
+      <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute -right-24 -bottom-24 size-[85%] text-accent">
+        {[190, 150, 110, 70].map((r) => (
+          <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="currentColor" strokeWidth="1.5" />
+        ))}
+        <circle cx="200" cy="200" r="30" fill="currentColor" />
       </svg>
-      {[
-        "top-4 left-4 border-t border-l",
-        "top-4 right-4 border-t border-r",
-        "bottom-4 left-4 border-b border-l",
-        "bottom-4 right-4 border-b border-r",
-      ].map((pos) => (
-        <span key={pos} aria-hidden="true" className={`absolute size-6 border-fg ${pos}`} />
-      ))}
-      <span className="relative rounded-full bg-bg px-4 py-2 font-mono text-xs text-muted">фото 4:5</span>
+      <span
+        aria-hidden="true"
+        className="absolute top-6 left-6 font-display text-[clamp(7rem,22vw,11rem)] leading-none font-semibold tracking-tighter text-bg md:top-8 md:left-8"
+      >
+        {siteConfig.name.charAt(0)}
+        <span className="text-accent">.</span>
+      </span>
     </div>
   );
 }

@@ -20,7 +20,7 @@ export function MobileMenu() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Закрываем меню при переходе на другую страницу.
+  // Закрываем меню при переходе на другую страницу.
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
     setLastPath(pathname);
@@ -135,7 +135,7 @@ export function MobileMenu() {
               className="mt-auto flex flex-col gap-3 pt-10"
             >
               <ButtonLink href={whatsappHref()} size="lg" icon="whatsapp">
-                Написать в WhatsApp
+                Написать в WhatsApp
               </ButtonLink>
               <ButtonLink href={phoneHref} size="lg" variant="outline" icon="phone">
                 {siteConfig.contacts.phoneDisplay}

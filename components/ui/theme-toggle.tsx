@@ -4,8 +4,8 @@ import { useTheme } from "next-themes";
 import { Glyph } from "./glyph";
 
 /**
- * Переключатель темы. Иконки показываются через CSS по классу .dark,
- * поэтому не нужен «mounted»-хак и нет рассинхрона при гидрации.
+ * Переключатель темы. Иконки показываются через CSS по классу .dark,
+ * поэтому не нужен «mounted»-хак и нет рассинхрона при гидрации.
  */
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();

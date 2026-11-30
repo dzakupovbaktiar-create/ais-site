@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import type { TocItem } from "@/lib/posts";
 import { cn } from "@/lib/cn";
 
-/** Оглавление с подсветкой текущего раздела (IntersectionObserver). */
-export function Toc({ items }: { items: TocItem[] }) {
+/** Оглавление с подсветкой текущего раздела (IntersectionObserver). */
+export function Toc({ items, hideLabel }: { items: TocItem[]; hideLabel?: boolean }) {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -29,8 +29,8 @@ export function Toc({ items }: { items: TocItem[] }) {
 
   return (
     <nav aria-label="Содержание статьи">
-      <p className="eyebrow">Содержание</p>
-      <ol className="mt-4 space-y-1 border-l border-line">
+      {hideLabel ? null : <p className="eyebrow">Содержание</p>}
+      <ol className={cn("space-y-1 border-l border-line", !hideLabel && "mt-4")}>
         {items.map((item) => (
           <li key={item.id}>
             <a

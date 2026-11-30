@@ -5,8 +5,8 @@ import { m, type HTMLMotionProps, type Variants } from "motion/react";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
- * Появление блока при скролле. Сдвиг небольшой — заметно, но спокойно.
- * При prefers-reduced-motion MotionConfig (см. Providers) отключает
+ * Появление блока при скролле. Сдвиг небольшой — заметно, но спокойно.
+ * При prefers-reduced-motion MotionConfig (см. Providers) отключает
  * трансформации, остаётся только мягкое проявление.
  */
 export function Reveal({ delay = 0, y = 24, ...props }: HTMLMotionProps<"div"> & { delay?: number; y?: number }) {
@@ -31,7 +31,7 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
 };
 
-/** Контейнер для поочерёдного появления карточек. */
+/** Контейнер для поочерёдного появления карточек. */
 export function Stagger({ as = "div", ...props }: HTMLMotionProps<"div"> & { as?: "div" | "ul" | "ol" }) {
   // Варианты разметки различаются только тегом, пропсы совместимы.
   const Comp = (as === "ul" ? m.ul : as === "ol" ? m.ol : m.div) as typeof m.div;

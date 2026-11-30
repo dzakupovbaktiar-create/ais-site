@@ -6,8 +6,8 @@ import { phoneHref, whatsappHref } from "@/lib/links";
 import { Glyph } from "../ui/glyph";
 
 /**
- * Плавающая панель на мобильных: WhatsApp + звонок.
- * Появляется после первого экрана, чтобы не дублировать CTA в hero.
+ * Плавающая панель на мобильных: WhatsApp + звонок.
+ * Появляется после первого экрана, чтобы не дублировать CTA в hero.
  */
 export function StickyCta() {
   const [visible, setVisible] = useState(false);
@@ -36,7 +36,7 @@ export function StickyCta() {
             className="flex min-h-14 flex-1 items-center justify-center gap-2.5 rounded-full bg-[#128c4b] font-semibold text-white shadow-[0_12px_32px_-12px_rgba(18,140,75,0.8)] active:scale-[0.98]"
           >
             <Glyph name="whatsapp" size={22} />
-            Написать в WhatsApp
+            Написать в WhatsApp
           </a>
           <a
             href={phoneHref}

@@ -8,19 +8,19 @@ import { SectionHeader } from "../ui/section-header";
 
 export function Advantages() {
   return (
-    <section aria-labelledby="advantages-title" className="py-20 md:py-32">
+    <section aria-labelledby="advantages-title" className="py-20 md:py-28">
       <Container>
         <SectionHeader
           id="advantages-title"
           index="01"
           label="Почему я"
-          title="Сайт, за который не придётся краснеть перед клиентами"
-          lead="Вы получаете результат студийного уровня, но общаетесь напрямую с тем, кто делает работу."
+          title="Сайт, за который не придётся краснеть перед клиентами"
+          lead="Вы получаете результат студийного уровня, но общаетесь напрямую с тем, кто делает работу."
         />
 
         <Stagger
           as="ul"
-          className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:mt-20 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:mt-16 md:grid-cols-2 lg:grid-cols-3"
         >
           {advantages.map((a, i) => (
             <StaggerItem
@@ -39,11 +39,14 @@ export function Advantages() {
             </StaggerItem>
           ))}
           <StaggerItem as="li" className="flex flex-col justify-between gap-8 bg-accent p-6 text-accent-fg md:p-8">
-            <p className="font-display text-2xl leading-tight font-semibold">
-              Есть задача? Расскажите — подскажу решение, даже если не будем работать.
-            </p>
+            <div>
+              <p className="eyebrow text-accent-fg/75">Бесплатно</p>
+              <p className="mt-3 text-2xl leading-snug font-bold tracking-tight">
+                Расскажите о задаче — подскажу решение, даже если не будем работать вместе
+              </p>
+            </div>
             <ButtonLink href={whatsappHref()} variant="inverse" icon="whatsapp" className="self-start">
-              Обсудить в WhatsApp
+              Обсудить в WhatsApp
             </ButtonLink>
           </StaggerItem>
         </Stagger>

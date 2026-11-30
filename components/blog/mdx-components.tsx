@@ -4,7 +4,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { whatsappHref } from "@/lib/links";
 import { ButtonLink } from "../ui/button";
 
-/** Внутренние ссылки — через next/link, внешние — в новой вкладке. */
+/** Внутренние ссылки — через next/link, внешние — в новой вкладке. */
 function A({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
   if (href.startsWith("/") || href.startsWith("#")) return <Link href={href} {...props} />;
   return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />;
@@ -24,7 +24,7 @@ function Img({ src, alt = "", width, height }: ComponentPropsWithoutRef<"img">) 
   );
 }
 
-/** Врезка в тексте статьи: <Callout title="...">...</Callout> */
+/** Врезка в тексте статьи: <Callout title="...">...</Callout> */
 function Callout({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <aside className="rounded-2xl border border-line bg-surface p-5 md:p-6 [&>p+p]:mt-3">

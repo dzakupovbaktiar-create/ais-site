@@ -12,7 +12,7 @@ type SectionHeaderProps = {
   action?: ReactNode;
 };
 
-/** Шапка секции: номер раздела, заголовок, лид. Номер и линейка — опора сетки. */
+/** Шапка секции: номер раздела, заголовок, лид. Номер и линейка — опора сетки. */
 export function SectionHeader({ index, label, title, lead, id, className, action }: SectionHeaderProps) {
   return (
     <Reveal className={cn("grid gap-6 md:grid-cols-12 md:gap-10", className)}>
@@ -28,7 +28,7 @@ export function SectionHeader({ index, label, title, lead, id, className, action
         {lead || action ? (
           <div className="mt-5 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             {lead ? <p className="max-w-2xl text-lead text-muted">{lead}</p> : <span />}
-            {action}
+            {action ? <div className="shrink-0">{action}</div> : null}
           </div>
         ) : null}
       </div>

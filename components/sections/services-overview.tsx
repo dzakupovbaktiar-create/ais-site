@@ -9,29 +9,29 @@ import { ButtonLink } from "../ui/button";
 
 export function ServicesOverview() {
   return (
-    <section aria-labelledby="services-title" className="border-t border-line bg-surface py-20 md:py-32">
+    <section aria-labelledby="services-title" className="border-t border-line bg-surface py-20 md:py-28">
       <Container>
         <SectionHeader
           id="services-title"
           index="02"
           label="Услуги"
-          title="Что могу сделать для вашего бизнеса"
-          lead="От одностраничника под рекламу до сайта компании с блогом. Всё — с дизайном, адаптивом и SEO."
+          title="Что могу сделать для вашего бизнеса"
+          lead="От одностраничника под рекламу до сайта компании с блогом. Всё — с дизайном, адаптивом и SEO."
           action={
             <ButtonLink href="/services" variant="outline" arrow className="self-start md:self-auto">
-              Все услуги и цены
+              Все услуги и цены
             </ButtonLink>
           }
         />
 
-        <Stagger as="ul" className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2">
+        <Stagger as="ul" className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2">
           {services.map((s) => (
             <StaggerItem as="li" key={s.slug}>
               <Link
                 href={`/services#${s.slug}`}
                 className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-bg p-6 transition-[border-color,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-fg md:p-8"
               >
-                {/* Заливка, которая «поднимается» снизу при наведении */}
+                {/* Заливка, которая «поднимается» снизу при наведении */}
                 <span
                   aria-hidden="true"
                   className="absolute inset-0 origin-bottom scale-y-0 bg-fg transition-transform duration-700 ease-out-expo group-hover:scale-y-100 motion-reduce:hidden"

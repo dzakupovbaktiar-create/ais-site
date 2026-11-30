@@ -9,7 +9,7 @@ import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = pageMetadata({
   title: "Контакты",
-  description: `Обсудить сайт или лендинг: WhatsApp, телефон, Telegram. ${siteConfig.city}, работаю ${siteConfig.workArea}.`,
+  description: `Обсудить сайт или лендинг: WhatsApp, телефон, Telegram. ${siteConfig.city}, работаю ${siteConfig.workArea}.`,
   path: "/contacts",
 });
 
@@ -39,7 +39,7 @@ export default function ContactsPage() {
       href: phoneHref,
       label: "Телефон",
       value: contacts.phoneDisplay,
-      note: "Звоните в рабочее время",
+      note: "Звоните в рабочее время",
       glyph: "phone",
     },
     ...(telegramHref
@@ -60,7 +60,7 @@ export default function ContactsPage() {
             href: emailHref,
             label: "Почта",
             value: contacts.email,
-            note: "Для ТЗ и документов",
+            note: "Для ТЗ и документов",
             glyph: "mail" as const,
           },
         ]
@@ -72,7 +72,7 @@ export default function ContactsPage() {
       <PageIntro
         label="Контакты"
         title="Давайте обсудим ваш проект"
-        lead={`Напишите или позвоните — отвечу ${siteConfig.responseTime} в рабочее время. Первая консультация бесплатна и ни к чему не обязывает.`}
+        lead={`Напишите или позвоните — отвечу ${siteConfig.responseTime} в рабочее время. Первая консультация бесплатна и ни к чему не обязывает.`}
       />
 
       <section aria-label="Способы связи" className="pb-16 md:pb-24">
@@ -136,7 +136,7 @@ export default function ContactsPage() {
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-sm text-muted">Сообщения в нерабочее время читаю утром следующего рабочего дня.</p>
+            <p className="mt-4 text-sm text-muted">Сообщения в нерабочее время читаю утром следующего рабочего дня.</p>
           </div>
           <div>
             <h2 className="flex items-center gap-3 font-display text-2xl font-semibold md:text-3xl">
@@ -144,11 +144,11 @@ export default function ContactsPage() {
               География
             </h2>
             <p className="mt-8 text-lg">
-              Живу и работаю в {siteConfig.city}, {siteConfig.region}.
+              Живу и работаю в {siteConfig.city}, {siteConfig.region}.
             </p>
             <p className="mt-4 text-muted">
-              Делаю проекты для клиентов {siteConfig.workArea}: Астана, Алматы, Караганда, Шымкент и другие города.
-              Встречи — по видеосвязи, общение — в мессенджерах, результат — по тестовой ссылке в любой момент.
+              Делаю проекты для клиентов {siteConfig.workArea}: Астана, Алматы, Караганда, Шымкент и другие города.
+              Встречи — по видеосвязи, общение — в мессенджерах, результат — по тестовой ссылке в любой момент.
             </p>
           </div>
         </Container>

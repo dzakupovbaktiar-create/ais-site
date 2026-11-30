@@ -13,13 +13,13 @@ import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: `${siteConfig.name} — ${siteConfig.role}. Сайты и лендинги под ключ`,
+    title: `${siteConfig.name} — ${siteConfig.role}. Сайты и лендинги под ключ`,
     description:
-      "Делаю сайты и лендинги под ключ для малого бизнеса в Казахстане: дизайн, разработка, SEO и запуск. Один исполнитель, фиксированные сроки и цена.",
+      "Делаю сайты и лендинги под ключ для малого бизнеса в Казахстане: дизайн, разработка, SEO и запуск. Один исполнитель, фиксированные сроки и цена.",
     path: "/",
   }),
-  // На главной заголовок без шаблона «— Ais, веб-дизайнер».
-  title: { absolute: `${siteConfig.name} — ${siteConfig.role}. Сайты и лендинги под ключ` },
+  // На главной заголовок без шаблона «— Ais, веб-дизайнер».
+  title: { absolute: `${siteConfig.name} — ${siteConfig.role}. Сайты и лендинги под ключ` },
 };
 
 export default function HomePage() {

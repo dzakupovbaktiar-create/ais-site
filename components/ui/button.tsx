@@ -26,14 +26,14 @@ type ButtonLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
   variant?: Variant;
   size?: Size;
   icon?: GlyphName;
-  /** Стрелка справа, которая сдвигается при наведении. */
+  /** Стрелка справа, которая сдвигается при наведении. */
   arrow?: boolean;
   children: ReactNode;
 };
 
 /**
  * Кнопка-ссылка. Внутренние пути идут через next/link, внешние
- * (wa.me, tel:, mailto:) — обычным <a>, внешние сайты открываются в новой вкладке.
+ * (wa.me, tel:, mailto:) — обычным <a>, внешние сайты открываются в новой вкладке.
  */
 export function ButtonLink({
   href,

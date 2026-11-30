@@ -7,7 +7,7 @@ import { Reveal } from "../ui/motion";
 
 export function Faq() {
   return (
-    <section aria-labelledby="faq-title" className="py-20 md:py-32">
+    <section aria-labelledby="faq-title" className="py-20 md:py-28">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
@@ -20,10 +20,10 @@ export function Faq() {
               Частые вопросы
             </h2>
             <p className="mt-5 text-muted">
-              Не нашли ответ? Спросите напрямую — отвечу честно, даже если ответ «вам это не нужно».
+              Не нашли ответ? Спросите напрямую — отвечу честно, даже если ответ «вам это не нужно».
             </p>
             <ButtonLink
-              href={whatsappHref("Здравствуйте! У меня вопрос по сайту")}
+              href={whatsappHref("Здравствуйте! У меня вопрос по сайту")}
               variant="outline"
               icon="whatsapp"
               className="mt-8"

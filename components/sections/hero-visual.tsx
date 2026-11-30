@@ -8,8 +8,8 @@ const ease = [0.16, 1, 0.3, 1] as const;
 const tabs = ["Макет", "Код"] as const;
 
 /**
- * Иллюстрация «дизайн и код в одних руках»: карточка сама переключается
- * между макетом лендинга и его кодом. Без картинок — чистый HTML/CSS.
+ * Иллюстрация «дизайн и код в одних руках»: карточка сама переключается
+ * между макетом лендинга и его кодом. Без картинок — чистый HTML/CSS.
  */
 export function HeroVisual() {
   const [tab, setTab] = useState<0 | 1>(0);
@@ -98,48 +98,68 @@ function Bar({ className }: { className?: string }) {
 function DesignMock() {
   return (
     <div aria-hidden="true" className="flex h-full flex-col p-4 sm:p-6">
+      {/* Навигация макета */}
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-1">
           <Bar className="h-2 w-8 bg-fg" />
           <span className="size-1.5 bg-accent" />
         </span>
-        <span className="flex gap-2">
-          <Bar className="h-1.5 w-6" />
-          <Bar className="h-1.5 w-6" />
-          <Bar className="h-1.5 w-6" />
+        <span className="flex items-center gap-2">
+          <Bar className="hidden h-1.5 w-6 sm:block" />
+          <Bar className="hidden h-1.5 w-6 sm:block" />
+          <span className="h-4 w-10 rounded-full bg-accent" />
         </span>
       </div>
 
-      <div className="mt-[9%] space-y-2">
-        <Bar className="h-3 w-[78%] bg-fg sm:h-4" />
-        <Bar className="h-3 w-[60%] bg-fg sm:h-4" />
-        <Bar className="h-3 w-[38%] bg-accent sm:h-4" />
-      </div>
-      <div className="mt-4 space-y-1.5">
-        <Bar className="h-1.5 w-[64%]" />
-        <Bar className="h-1.5 w-[52%]" />
-      </div>
-      <div className="mt-5 flex gap-2">
-        <span className="h-6 w-24 rounded-full bg-accent sm:h-7 sm:w-28" />
-        <span className="h-6 w-16 rounded-full border border-line-strong sm:h-7 sm:w-20" />
+      {/* Первый экран: текст слева, иллюстрация справа */}
+      <div className="mt-[7%] grid flex-1 grid-cols-[1.15fr_1fr] gap-3 sm:gap-5">
+        <div className="flex flex-col">
+          {/* Выделение заголовка, как в Figma */}
+          <div className="relative -m-1.5 border border-accent p-1.5">
+            {[
+              "-top-[3px] -left-[3px]",
+              "-top-[3px] -right-[3px]",
+              "-bottom-[3px] -left-[3px]",
+              "-right-[3px] -bottom-[3px]",
+            ].map((pos) => (
+              <span key={pos} className={`absolute size-1.5 border border-accent bg-surface ${pos}`} />
+            ))}
+            <span className="absolute -top-5 left-0 rounded-sm bg-accent px-1.5 py-px font-mono text-[9px] leading-4 text-accent-fg">
+              H1 · Unbounded
+            </span>
+            <div className="space-y-1.5 sm:space-y-2">
+              <Bar className="h-2.5 w-full bg-fg sm:h-3.5" />
+              <Bar className="h-2.5 w-4/5 bg-fg sm:h-3.5" />
+              <Bar className="h-2.5 w-1/2 bg-accent sm:h-3.5" />
+            </div>
+          </div>
+          <div className="mt-4 space-y-1.5">
+            <Bar className="h-1.5 w-full" />
+            <Bar className="h-1.5 w-3/4" />
+          </div>
+          <div className="mt-4 flex gap-1.5">
+            <span className="h-5 w-16 rounded-full bg-accent sm:h-6 sm:w-20" />
+            <span className="h-5 w-10 rounded-full border border-line-strong sm:h-6 sm:w-14" />
+          </div>
+        </div>
+
+        <div className="relative overflow-hidden rounded-lg bg-accent">
+          <span className="absolute -right-6 -bottom-6 size-24 rounded-full border-[10px] border-accent-fg/25 sm:size-32 sm:border-[14px]" />
+          <span className="absolute top-[18%] left-[18%] size-8 rounded-full bg-accent-fg sm:size-11" />
+          <span className="absolute top-[22%] left-[44%] h-[46%] w-[26%] rounded-md bg-fg/80" />
+        </div>
       </div>
 
-      <div className="mt-auto grid grid-cols-3 gap-2">
+      {/* Карточки преимуществ */}
+      <div className="mt-4 grid grid-cols-3 gap-2 sm:mt-5">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="rounded-lg border border-line bg-surface p-2.5">
-            <span className="block size-3 border border-fg" />
-            <Bar className="mt-3 h-1.5 w-4/5 bg-fg/70" />
+          <div key={i} className="rounded-lg border border-line bg-surface p-2 sm:p-2.5">
+            <span className={cn("block size-3", i === 1 ? "rounded-full bg-accent" : "border border-fg")} />
+            <Bar className="mt-2.5 h-1.5 w-4/5 bg-fg/70" />
             <Bar className="mt-1.5 h-1 w-3/5" />
           </div>
         ))}
       </div>
-
-      {/* Направляющие сетки и замер отступа, как в Figma */}
-      <span className="pointer-events-none absolute inset-y-0 left-[6%] w-px bg-accent/25 sm:left-6" />
-      <span className="pointer-events-none absolute inset-y-0 right-[6%] w-px bg-accent/25 sm:right-6" />
-      <span className="absolute top-[38%] right-[8%] rounded bg-accent px-1.5 py-0.5 font-mono text-[10px] text-accent-fg">
-        24
-      </span>
     </div>
   );
 }

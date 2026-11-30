@@ -5,24 +5,24 @@ import { SectionHeader } from "../ui/section-header";
 
 export function Process() {
   return (
-    <section aria-labelledby="process-title" className="py-20 md:py-32">
+    <section aria-labelledby="process-title" className="py-20 md:py-28">
       <Container>
         <SectionHeader
           id="process-title"
           index="03"
           label="Процесс"
-          title="Пять шагов от идеи до заявок"
-          lead="Прозрачно на каждом этапе: вы всегда знаете, что происходит, сколько осталось и что нужно от вас."
+          title="Пять шагов от идеи до заявок"
+          lead="Прозрачно на каждом этапе: вы всегда знаете, что происходит, сколько осталось и что нужно от вас."
         />
 
-        <Stagger as="ol" className="mt-14 grid gap-0 md:mt-20 lg:grid-cols-5 lg:gap-6">
+        <Stagger as="ol" className="mt-12 grid gap-0 md:mt-16 lg:grid-cols-5 lg:gap-6">
           {processSteps.map((step, i) => (
             <StaggerItem
               as="li"
               key={step.title}
               className="group relative grid grid-cols-[3rem_1fr] gap-x-4 pb-10 last:pb-0 lg:block lg:pb-0"
             >
-              {/* Вертикальная линия на мобильных, горизонтальная — на десктопе */}
+              {/* Вертикальная линия на мобильных, горизонтальная — на десктопе */}
               <span
                 aria-hidden="true"
                 className="absolute top-12 bottom-0 left-6 w-px bg-line group-last:hidden lg:top-6 lg:right-0 lg:bottom-auto lg:left-14 lg:h-px lg:w-auto lg:group-last:hidden"

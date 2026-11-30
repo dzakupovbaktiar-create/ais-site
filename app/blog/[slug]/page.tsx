@@ -15,9 +15,10 @@ import { Glyph } from "@/components/ui/glyph";
 import { JsonLd, postJsonLd } from "@/lib/jsonld";
 import { formatDate, getAllPosts, getPost, getRelatedPosts, pluralMinutes } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
+import { typo } from "@/lib/typo";
 import { siteConfig } from "@/site.config";
 
-/** Все статьи собираются на этапе сборки, неизвестный slug — сразу 404. */
+/** Все статьи собираются на этапе сборки, неизвестный slug — сразу 404. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -78,10 +79,10 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 </li>
               </ol>
             </nav>
-            <h1 className="mt-6 max-w-[22ch] font-display text-[clamp(1.625rem,1.1rem+3.4vw,3.75rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-              {post.title}
+            <h1 className="mt-6 max-w-[22ch] font-display text-[clamp(1.5rem,1rem+3.2vw,3.5rem)] leading-[1.1] font-semibold tracking-[-0.03em] hyphens-manual">
+              {typo(post.title)}
             </h1>
-            <p className="mt-6 max-w-2xl text-lead text-muted">{post.description}</p>
+            <p className="mt-6 max-w-2xl text-lead text-muted">{typo(post.description)}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
               <span className="font-semibold text-fg">{siteConfig.fullName}</span>
               <span aria-hidden="true">·</span>
@@ -111,7 +112,17 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
         <Container className="grid gap-12 pb-16 lg:grid-cols-12 lg:gap-10">
           <aside className="lg:order-2 lg:col-span-3 lg:col-start-10">
-            <div className="rounded-2xl border border-line p-5 lg:sticky lg:top-28 lg:border-0 lg:p-0">
+            {/* На телефоне оглавление свёрнуто, чтобы не отодвигать текст статьи */}
+            <details className="group rounded-2xl border border-line lg:hidden">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-5 font-semibold [&::-webkit-details-marker]:hidden">
+                Содержание статьи
+                <Glyph name="plus" size={20} className="transition-transform duration-300 group-open:rotate-45" />
+              </summary>
+              <div className="px-5 pb-5">
+                <Toc items={post.toc} hideLabel />
+              </div>
+            </details>
+            <div className="hidden lg:sticky lg:top-28 lg:block">
               <Toc items={post.toc} />
             </div>
           </aside>
@@ -136,7 +147,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
       <FinalCta
         title="Нужен сайт, который работает?"
-        text="Если после статьи остались вопросы — напишите. Разберу вашу ситуацию и подскажу, с чего начать, даже если пока только присматриваетесь."
+        text="Если после статьи остались вопросы — напишите. Разберу вашу ситуацию и подскажу, с чего начать, даже если пока только присматриваетесь."
         message={`Здравствуйте! Прочитал статью «${post.title}», хочу обсудить сайт`}
       />
 
@@ -148,7 +159,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 Читайте также
               </h2>
               <Link href="/blog" className="group hidden items-center gap-2 font-semibold sm:inline-flex">
-                <span className="link-underline">Все статьи</span>
+                <span className="link-underline">Все статьи</span>
                 <Glyph name="arrow" size={18} className="transition-transform group-hover:translate-x-1" />
               </Link>
             </div>

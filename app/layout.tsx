@@ -7,8 +7,8 @@ import { StickyCta } from "@/components/layout/sticky-cta";
 import { siteConfig } from "@/site.config";
 import "./globals.css";
 
-// subsets управляет только предзагрузкой: сайт на русском, поэтому заранее
-// грузим кириллицу, а латиница («WhatsApp», «SEO») подтянется по unicode-range.
+// subsets управляет только предзагрузкой: сайт на русском, поэтому заранее
+// грузим кириллицу, а латиница («WhatsApp», «SEO») подтянется по unicode-range.
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["cyrillic"],
@@ -22,20 +22,20 @@ const unbounded = Unbounded({
   display: "swap",
 });
 
-const defaultTitle = `${siteConfig.name} — ${siteConfig.role}. Сайты и лендинги под ключ`;
+const defaultTitle = `${siteConfig.name} — ${siteConfig.role}. Сайты и лендинги под ключ`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: defaultTitle, template: `%s — ${siteConfig.name}, веб-дизайнер` },
+  title: { default: defaultTitle, template: `%s — ${siteConfig.name}, веб-дизайнер` },
   description:
-    "Делаю сайты и лендинги под ключ для малого бизнеса в Казахстане: дизайн, разработка, SEO и запуск. Один исполнитель, фиксированные сроки и цена.",
+    "Делаю сайты и лендинги под ключ для малого бизнеса в Казахстане: дизайн, разработка, SEO и запуск. Один исполнитель, фиксированные сроки и цена.",
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.fullName, url: siteConfig.url }],
   creator: siteConfig.fullName,
   formatDetection: { telephone: false },
   alternates: {
     canonical: "/",
-    types: { "application/rss+xml": [{ url: "/rss.xml", title: "Блог — RSS" }] },
+    types: { "application/rss+xml": [{ url: "/rss.xml", title: "Блог — RSS" }] },
   },
   openGraph: { locale: "ru_RU", type: "website", siteName: `${siteConfig.name} — ${siteConfig.role}` },
   twitter: { card: "summary_large_image" },
@@ -50,15 +50,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: next-themes ставит класс темы на <html> до гидрации.
+    // suppressHydrationWarning: next-themes ставит класс темы на <html> до гидрации.
     <html lang="ru" className={`${manrope.variable} ${unbounded.variable}`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col antialiased">
         <Providers>
           <a
             href="#main"
-            className="fixed top-3 left-3 z-50 -translate-y-24 rounded-full bg-fg px-5 py-3 font-semibold text-bg focus:translate-y-0"
+            className="sr-only rounded-full bg-fg px-5 py-3 font-semibold text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
           >
-            Перейти к содержимому
+            Перейти к содержимому
           </a>
           <Header />
           <main id="main" className="flex-1">

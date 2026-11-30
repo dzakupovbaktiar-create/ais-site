@@ -5,6 +5,7 @@ import path from "node:path";
 import GithubSlugger from "github-slugger";
 import matter from "gray-matter";
 import { cache } from "react";
+import { typo } from "./typo";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "blog");
 
@@ -88,11 +89,12 @@ const readAll = cache((): Post[] => {
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 });
 
+/** Метаданные для вывода на сайте; заголовки и описания — с русской типографикой. */
 export function getAllPosts(): PostMeta[] {
   return readAll().map((p) => ({
     slug: p.slug,
-    title: p.title,
-    description: p.description,
+    title: typo(p.title),
+    description: typo(p.description),
     date: p.date,
     updated: p.updated,
     tags: p.tags,

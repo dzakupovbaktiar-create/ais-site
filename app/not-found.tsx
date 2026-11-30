@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/container";
 import { whatsappHref } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "Страница не найдена",
+  title: "Страница не найдена",
   robots: { index: false },
 };
 
@@ -24,12 +24,12 @@ export default function NotFound() {
         <div className="lg:col-span-5">
           <h1 className="font-display text-h2 font-semibold">Такой страницы нет</h1>
           <p className="mt-5 text-lead text-muted">
-            Возможно, ссылка устарела или в адресе опечатка. Зато сайт, на котором всё находится с первого раза, я
+            Возможно, ссылка устарела или в адресе опечатка. Зато сайт, на котором всё находится с первого раза, я
             сделать могу.
           </p>
           <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
             <ButtonLink href="/" arrow>
-              На главную
+              На главную
             </ButtonLink>
             <ButtonLink href={whatsappHref()} variant="outline" icon="whatsapp">
               Написать

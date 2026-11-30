@@ -10,17 +10,17 @@ import { formatPrice, phoneHref, whatsappHref } from "@/lib/links";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Услуги и цены: лендинг, сайт, редизайн, поддержка",
+  title: "Услуги и цены: лендинг, сайт, редизайн, поддержка",
   description:
-    "Разработка лендингов и многостраничных сайтов, редизайн и поддержка. Что входит в каждую услугу, сроки и цены — без скрытых платежей.",
+    "Разработка лендингов и многостраничных сайтов, редизайн и поддержка. Что входит в каждую услугу, сроки и цены — без скрытых платежей.",
   path: "/services",
 });
 
 const always = [
-  "Договор и фиксированная смета",
-  "Тестовая ссылка на каждом этапе",
-  "Домен и хостинг оформлены на вас",
-  "Все исходники и доступы — ваши",
+  "Договор и фиксированная смета",
+  "Тестовая ссылка на каждом этапе",
+  "Домен и хостинг оформлены на вас",
+  "Все исходники и доступы — ваши",
   "Месяц бесплатного исправления ошибок",
 ];
 
@@ -29,11 +29,11 @@ export default function ServicesPage() {
     <>
       <PageIntro
         label="Услуги"
-        title="Сайты под ключ: от идеи до первых заявок"
-        lead="Четыре формата работы — выберите подходящий или опишите задачу, и я подскажу, что нужно именно вам. Цена фиксируется после брифа и не растёт в процессе."
+        title="Сайты под ключ: от идеи до первых заявок"
+        lead="Четыре формата работы — выберите подходящий или опишите задачу, и я подскажу, что нужно именно вам. Цена фиксируется после брифа и не растёт в процессе."
       />
 
-      <Container as="nav" aria-label="Услуги на странице" className="pb-12">
+      <Container as="nav" aria-label="Услуги на странице" className="pb-12">
         <ul className="flex flex-wrap gap-2">
           {services.map((s) => (
             <li key={s.slug}>
@@ -64,7 +64,10 @@ export default function ServicesPage() {
                   </span>
                   <span className="eyebrow">Услуга {String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <h2 id={`${s.slug}-title`} className="mt-8 font-display text-h2 font-semibold">
+                <h2
+                  id={`${s.slug}-title`}
+                  className="mt-8 font-display text-[clamp(1.625rem,1.2rem+1.6vw,2.25rem)] leading-[1.1] font-semibold tracking-[-0.03em] hyphens-manual"
+                >
                   {s.title}
                 </h2>
                 <p className="mt-5 text-lead text-muted">{s.forWhom}</p>
@@ -97,7 +100,7 @@ export default function ServicesPage() {
             </Reveal>
 
             <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.1}>
-              <h3 className="eyebrow">Что входит</h3>
+              <h3 className="eyebrow">Что входит</h3>
               <ul className="mt-4 border-t border-line">
                 {s.includes.map((item) => (
                   <li key={item} className="flex gap-4 border-b border-line py-4 md:py-5">
@@ -115,9 +118,9 @@ export default function ServicesPage() {
         <Container className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <h2 id="always-title" className="font-display text-h2 font-semibold">
-              В любой услуге
+              В любой услуге
             </h2>
-            <p className="mt-5 text-muted">Правила, которые не меняются от проекта к проекту.</p>
+            <p className="mt-5 text-muted">Правила, которые не меняются от проекта к проекту.</p>
           </Reveal>
           <Reveal className="lg:col-span-7" delay={0.1}>
             <ul className="grid gap-3 sm:grid-cols-2">
@@ -133,8 +136,8 @@ export default function ServicesPage() {
       </section>
 
       <FinalCta
-        title="Не знаете, что выбрать?"
-        text="Опишите бизнес и задачу в паре предложений — подскажу формат, который окупится, и назову цену. Бесплатно и без навязывания."
+        title="Не знаете, что выбрать?"
+        text="Опишите бизнес и задачу в паре предложений — подскажу формат, который окупится, и назову цену. Бесплатно и без навязывания."
         message="Здравствуйте! Помогите выбрать, какой сайт мне нужен"
       />
     </>

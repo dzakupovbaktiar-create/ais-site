@@ -8,7 +8,7 @@ export const contentType = "image/png";
 export default function Image() {
   return renderOg({
     eyebrow: siteConfig.role,
-    title: "Сайты и лендинги под ключ, которые приводят клиентов",
+    title: "Сайты и лендинги под ключ, которые приводят клиентов",
     footer: `${siteConfig.city} · ${siteConfig.workArea}`,
   });
 }

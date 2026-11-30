@@ -7,15 +7,15 @@ import { cn } from "@/lib/cn";
 type Item = { slug: string; tags: string[]; card: ReactNode };
 
 /**
- * Фильтр по тегам на клиенте: страница остаётся статической, а выбранный тег
- * пишется в ?tag= через history.replaceState, чтобы ссылкой можно было поделиться.
+ * Фильтр по тегам на клиенте: страница остаётся статической, а выбранный тег
+ * пишется в ?tag= через history.replaceState, чтобы ссылкой можно было поделиться.
  */
-export function PostsFilter({ items, tags }: { items: Item[]; tags: string[] }) {
+export function PostsFilter({ items, tags, extra }: { items: Item[]; tags: string[]; extra?: ReactNode }) {
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
     const tag = new URLSearchParams(window.location.search).get("tag");
-    // Синхронизация с URL после монтирования: на сервере search-параметров нет.
+    // Синхронизация с URL после монтирования: на сервере search-параметров нет.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (tag && tags.includes(tag)) setActive(tag);
   }, [tags]);
@@ -32,7 +32,7 @@ export function PostsFilter({ items, tags }: { items: Item[]; tags: string[] }) 
 
   return (
     <>
-      <div role="group" aria-label="Фильтр по темам" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Фильтр по темам" className="flex flex-wrap gap-2">
         {[null, ...tags].map((tag) => {
           const isActive = active === tag;
           return (
@@ -46,7 +46,7 @@ export function PostsFilter({ items, tags }: { items: Item[]; tags: string[] }) 
                 isActive ? "border-fg bg-fg text-bg" : "border-line-strong text-fg hover:border-fg",
               )}
             >
-              {tag ?? "Все статьи"}
+              {tag ?? "Все статьи"}
             </button>
           );
         })}
@@ -69,6 +69,19 @@ export function PostsFilter({ items, tags }: { items: Item[]; tags: string[] }) 
               {item.card}
             </m.li>
           ))}
+          {/* Дополнительная карточка — только в общем списке, чтобы заполнить сетку */}
+          {extra && active === null && visible.length % 3 !== 0 ? (
+            <m.li
+              key="extra"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className={visible.length % 2 === 0 ? "sm:col-span-2 lg:col-span-1" : undefined}
+            >
+              {extra}
+            </m.li>
+          ) : null}
         </AnimatePresence>
       </ul>
     </>

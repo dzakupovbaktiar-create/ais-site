@@ -13,11 +13,11 @@ export function Footer() {
   return (
     <footer className="border-t border-line pt-16 pb-28 lg:pb-12">
       <Container>
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12">
+          <div className="col-span-2 md:col-span-4">
             <Logo />
             <p className="mt-4 max-w-sm text-muted">
-              {siteConfig.role}. Сайты и лендинги под ключ для малого и среднего бизнеса — {siteConfig.workArea}.
+              {siteConfig.role}. Сайты и лендинги под ключ для малого и среднего бизнеса — {siteConfig.workArea}.
             </p>
           </div>
 
@@ -31,7 +31,7 @@ export function Footer() {
             ))}
           </FooterCol>
 
-          <FooterCol title="Услуги" className="md:col-span-2">
+          <FooterCol title="Услуги" className="md:col-span-3">
             {services.map((s) => (
               <li key={s.slug}>
                 <Link href={`/services#${s.slug}`} className="link-underline">
@@ -41,7 +41,7 @@ export function Footer() {
             ))}
           </FooterCol>
 
-          <FooterCol title="Связь" className="md:col-span-3">
+          <FooterCol title="Связь" className="col-span-2 md:col-span-3">
             <li>
               <a href={phoneHref} className="link-underline tabular-nums">
                 {contacts.phoneDisplay}
