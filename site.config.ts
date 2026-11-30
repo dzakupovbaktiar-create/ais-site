@@ -6,7 +6,7 @@
 
 export const siteConfig = {
   /** Боевой адрес сайта без слеша в конце. Можно переопределить через NEXT_PUBLIC_SITE_URL. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.kz", // TODO: домен
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ais-site-two.vercel.app",
 
   name: "Ais",
   /** Полное имя для schema.org и подписи в статьях. */
