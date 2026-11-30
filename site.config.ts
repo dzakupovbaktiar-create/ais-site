@@ -10,7 +10,7 @@ export const siteConfig = {
 
   name: "Ais",
   /** Полное имя для schema.org и подписи в статьях. */
-  fullName: "Ais", // TODO: имя и фамилия
+  fullName: "Ais",
   role: "Дизайнер и веб-разработчик",
   /** Короткий бренд в логотипе. */
   brand: "ais",
@@ -51,10 +51,10 @@ export const siteConfig = {
    * Ключи совпадают со slug услуг в content/services.ts.
    */
   prices: {
-    landing: null, // TODO: цена лендинга, например 150000
-    multipage: null, // TODO: цена многостраничного сайта
-    redesign: null, // TODO: цена редизайна
-    support: null, // TODO: цена поддержки в месяц
+    landing: 3000,
+    multipage: null, // цену называете в WhatsApp
+    redesign: null, // цену называете в WhatsApp
+    support: null, // цену называете в WhatsApp
   } satisfies Record<string, number | null>,
 
   /** Фото для блока «Обо мне». Положите файл в /public и укажите путь, например "/me.jpg". */

@@ -7,7 +7,7 @@ import { HeroVisual } from "./hero-visual";
 
 const facts = [
   { value: "0 ₸", label: "консультация и смета" },
-  { value: "7–14", label: "дней на лендинг под ключ" },
+  { value: "3 дня", label: "на лендинг под ключ" },
   { value: "95+", label: "цель Lighthouse на мобильных" },
 ];
 

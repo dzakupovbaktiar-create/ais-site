@@ -112,7 +112,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
         <Container className="grid gap-12 pb-16 lg:grid-cols-12 lg:gap-10">
           <aside className="lg:order-2 lg:col-span-3 lg:col-start-10">
-            {/* На телефоне оглавление свёрнуто, чтобы не отодвигать текст статьи */}
+            {/* На телефоне оглавление свёрнуто, чтобы не отодвигать текст статьи */}
             <details className="group rounded-2xl border border-line lg:hidden">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-5 font-semibold [&::-webkit-details-marker]:hidden">
                 Содержание статьи
