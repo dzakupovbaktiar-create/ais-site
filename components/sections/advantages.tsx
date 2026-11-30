@@ -6,13 +6,13 @@ import { Glyph } from "../ui/glyph";
 import { Stagger, StaggerItem } from "../ui/motion";
 import { SectionHeader } from "../ui/section-header";
 
-export function Advantages() {
+export function Advantages({ index }: { index: string }) {
   return (
     <section aria-labelledby="advantages-title" className="py-20 md:py-28">
       <Container>
         <SectionHeader
           id="advantages-title"
-          index="01"
+          index={index}
           label="Почему я"
           title="Сайт, за который не придётся краснеть перед клиентами"
           lead="Вы получаете результат студийного уровня, но общаетесь напрямую с тем, кто делает работу."

@@ -5,14 +5,14 @@ import { ButtonLink } from "../ui/button";
 import { Container } from "../ui/container";
 import { Reveal } from "../ui/motion";
 
-export function Faq() {
+export function Faq({ index }: { index: string }) {
   return (
     <section aria-labelledby="faq-title" className="py-20 md:py-28">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <p className="eyebrow flex items-center gap-3">
-              <span className="text-accent">05</span>
+              <span className="text-accent">{index}</span>
               <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
               <span>Вопросы</span>
             </p>

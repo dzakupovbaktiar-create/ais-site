@@ -18,7 +18,7 @@ function pluralYears(n: number) {
   return `${n} лет`;
 }
 
-export function About() {
+export function About({ index }: { index: string }) {
   return (
     <section aria-labelledby="about-title" className="border-y border-line bg-surface py-20 md:py-28">
       <Container className="grid gap-12 md:grid-cols-12 md:gap-10">
@@ -47,7 +47,7 @@ export function About() {
         <div className="md:col-span-7 md:pl-6">
           <Reveal>
             <p className="eyebrow flex items-center gap-3">
-              <span className="text-accent">04</span>
+              <span className="text-accent">{index}</span>
               <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
               <span>Обо мне</span>
             </p>

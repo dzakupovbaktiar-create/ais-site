@@ -7,13 +7,13 @@ import { Stagger, StaggerItem } from "../ui/motion";
 import { SectionHeader } from "../ui/section-header";
 import { ButtonLink } from "../ui/button";
 
-export function ServicesOverview() {
+export function ServicesOverview({ index }: { index: string }) {
   return (
     <section aria-labelledby="services-title" className="border-t border-line bg-surface py-20 md:py-28">
       <Container>
         <SectionHeader
           id="services-title"
-          index="02"
+          index={index}
           label="Услуги"
           title="Что могу сделать для вашего бизнеса"
           lead="От одностраничника под рекламу до сайта компании с блогом. Всё — с дизайном, адаптивом и SEO."

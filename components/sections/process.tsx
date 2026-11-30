@@ -3,13 +3,13 @@ import { Container } from "../ui/container";
 import { Stagger, StaggerItem } from "../ui/motion";
 import { SectionHeader } from "../ui/section-header";
 
-export function Process() {
+export function Process({ index }: { index: string }) {
   return (
-    <section aria-labelledby="process-title" className="py-20 md:py-28">
+    <section aria-labelledby="process-title" className="border-t border-line py-20 md:py-28">
       <Container>
         <SectionHeader
           id="process-title"
-          index="03"
+          index={index}
           label="Процесс"
           title="Пять шагов от идеи до заявок"
           lead="Прозрачно на каждом этапе: вы всегда знаете, что происходит, сколько осталось и что нужно от вас."

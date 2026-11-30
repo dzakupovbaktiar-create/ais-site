@@ -6,7 +6,7 @@ import { Container } from "../ui/container";
 import { Stagger, StaggerItem } from "../ui/motion";
 import { SectionHeader } from "../ui/section-header";
 
-export function LatestPosts() {
+export function LatestPosts({ index }: { index: string }) {
   const posts = getAllPosts().slice(0, 3);
   if (posts.length === 0) return null;
 
@@ -15,7 +15,7 @@ export function LatestPosts() {
       <Container>
         <SectionHeader
           id="blog-title"
-          index="06"
+          index={index}
           label="Блог"
           title="Пишу о сайтах простым языком"
           lead="Цены, сроки, частые ошибки — чтобы вы принимали решения с открытыми глазами."

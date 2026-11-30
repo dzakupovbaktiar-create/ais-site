@@ -51,10 +51,10 @@ export const siteConfig = {
    * Ключи совпадают со slug услуг в content/services.ts.
    */
   prices: {
-    landing: 3000,
-    multipage: null, // цену называете в WhatsApp
-    redesign: null, // цену называете в WhatsApp
-    support: null, // цену называете в WhatsApp
+    landing: 15000,
+    multipage: null, // цену называете в WhatsApp
+    redesign: null, // цену называете в WhatsApp
+    support: null, // цену называете в WhatsApp
   } satisfies Record<string, number | null>,
 
   /** Фото для блока «Обо мне». Положите файл в /public и укажите путь, например "/me.jpg". */
@@ -68,3 +68,18 @@ export const siteConfig = {
 } as const;
 
 export type SiteConfig = typeof siteConfig;
+
+/**
+ * Ваши работы. Пока список пуст, блок «Работы» на сайте не показывается.
+ * Пример:
+ *   { title: "Лендинг кофейни", url: "https://...", image: "/works/coffee.jpg",
+ *     text: "Одна страница под рекламу в Instagram", result: "Запуск за 3 дня" }
+ * Картинки кладите в public/works, лучше 1600×1000.
+ */
+export const works: { title: string; url?: string; image: string; text: string; result?: string }[] = []; // TODO: ваши работы
+
+/**
+ * Отзывы клиентов — только настоящие. Пока список пуст, блок не показывается.
+ * Пример: { name: "Айгерим", business: "Салон красоты, Астана", text: "..." }
+ */
+export const reviews: { name: string; business: string; text: string }[] = []; // TODO: отзывы клиентов
